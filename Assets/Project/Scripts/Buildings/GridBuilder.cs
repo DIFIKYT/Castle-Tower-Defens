@@ -1,6 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
-using com.cyborgAssets.inspectorButtonPro;
 using UnityEngine;
 
 public class GridBuilder : MonoBehaviour
@@ -15,21 +13,12 @@ public class GridBuilder : MonoBehaviour
 
     private void OnEnable()
     {
-        DestroyPlatforms();
+        SpawnPlatforms();
     }
 
     private void OnDisable()
     {
         DestroyPlatforms();
-    }
-
-    [ExecuteAlways]
-    private void OnValidate()
-    {
-        if (_currentPlatforms.Any() == false)
-            return;
-
-        PlacePlatforms();
     }
 
     private void PlacePlatforms()
@@ -49,7 +38,6 @@ public class GridBuilder : MonoBehaviour
         }
     }
 
-    [ProButton]
     public void SpawnPlatforms()
     {
         if (_currentPlatforms.Count > 0)
@@ -63,7 +51,6 @@ public class GridBuilder : MonoBehaviour
         PlacePlatforms();
     }
 
-    [ProButton]
     public void DestroyPlatforms()
     {
         if (_currentPlatforms.Count <= 0)
@@ -71,7 +58,7 @@ public class GridBuilder : MonoBehaviour
 
         for (int i = _currentPlatforms.Count - 1; i >= 0; i--)
         {
-            DestroyImmediate(_currentPlatforms[i].gameObject);
+            Destroy(_currentPlatforms[i].gameObject);
             _currentPlatforms.RemoveAt(i);
         }
     }
