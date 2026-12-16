@@ -32,32 +32,18 @@ public class GridBuilder : MonoBehaviour
         PlacePlatforms();
     }
 
-    // First version
-    // private void PlacePlatforms()
-    // {
-    //     int currentPlatformNumber = 0;
-
-    //     for (int i = 0; i < _height; i++)
-    //     {
-    //         for (int j = 0; j < _weight; j++)
-    //         {
-    //             Platform currentPlatform = _currentPlatforms[currentPlatformNumber++];
-    //             Vector3 newPosition = new(transform.position.x + (j * _distanceBetweenPlatformsHorizontal), transform.position.y, transform.position.z + (i * _distanceBetweenPlatformsVertical));
-    //             currentPlatform.transform.position = newPosition;
-    //         }
-    //     }
-    // }
-
     private void PlacePlatforms()
     {
         int currentPlatformNumber = 0;
+        float horizontalCoord = ((_weight - 1) * _distanceBetweenPlatformsHorizontal) / 2;
+        float verticalCoord = ((_height - 1) * _distanceBetweenPlatformsVertical) / 2;
 
         for (int i = 0; i < _height; i++)
         {
             for (int j = 0; j < _weight; j++)
             {
                 Platform currentPlatform = _currentPlatforms[currentPlatformNumber++];
-                Vector3 newPosition = new(transform.position.x + (j * _distanceBetweenPlatformsHorizontal), transform.position.y, transform.position.z + (i * _distanceBetweenPlatformsVertical));
+                Vector3 newPosition = new((transform.position.x + (j * _distanceBetweenPlatformsHorizontal)) - horizontalCoord, transform.position.y, (transform.position.z + (i * _distanceBetweenPlatformsVertical)) - verticalCoord);
                 currentPlatform.transform.position = newPosition;
             }
         }
@@ -73,6 +59,8 @@ public class GridBuilder : MonoBehaviour
 
         for (int i = 0; i < countPlatforms; i++)
             _currentPlatforms.Add(Instantiate(_prefab, transform));
+
+        PlacePlatforms();
     }
 
     [ProButton]
