@@ -453,6 +453,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1723804369}
+  - component: {fileID: 1723804371}
   - component: {fileID: 1723804370}
   m_Layer: 0
   m_Name: Grid
@@ -493,6 +494,19 @@ MonoBehaviour:
   _height: 4
   _distanceBetweenPlatformsHorizontal: 2.5
   _distanceBetweenPlatformsVertical: 2.5
+--- !u!114 &1723804371
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1723804368}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c8debbb3b0d60d47a6768bd3feb9eaa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _gridBuilder: {fileID: 1723804370}
 --- !u!1 &2089889259
 GameObject:
   m_ObjectHideFlags: 0

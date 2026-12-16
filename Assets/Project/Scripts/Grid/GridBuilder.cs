@@ -11,14 +11,12 @@ public class GridBuilder : MonoBehaviour
 
     private List<Platform> _currentPlatforms = new();
 
-    private void OnEnable()
+    public List<Platform> Create()
     {
         SpawnPlatforms();
-    }
+        PlacePlatforms();
 
-    private void OnDisable()
-    {
-        DestroyPlatforms();
+        return _currentPlatforms;
     }
 
     private void PlacePlatforms()
@@ -34,6 +32,8 @@ public class GridBuilder : MonoBehaviour
                 Platform currentPlatform = _currentPlatforms[currentPlatformNumber++];
                 Vector3 newPosition = new((transform.position.x + (j * _distanceBetweenPlatformsHorizontal)) - horizontalCoord, transform.position.y, (transform.position.z + (i * _distanceBetweenPlatformsVertical)) - verticalCoord);
                 currentPlatform.transform.position = newPosition;
+                currentPlatform.name = $"Platform ([{j}[{i}]])";
+                currentPlatform.Initialize(j, i);
             }
         }
     }
@@ -47,8 +47,6 @@ public class GridBuilder : MonoBehaviour
 
         for (int i = 0; i < countPlatforms; i++)
             _currentPlatforms.Add(Instantiate(_prefab, transform));
-
-        PlacePlatforms();
     }
 
     public void DestroyPlatforms()
